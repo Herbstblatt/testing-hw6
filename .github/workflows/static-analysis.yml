@@ -29,25 +29,39 @@ jobs:
           mkdir -p report
 
       - name: "1. black"
-        run: black --check --diff src 2>&1 | tee report/1_black.txt
+        run: |
+          black --check --diff src 2>&1 | tee report/1_black.txt
+          exit "${PIPESTATUS[0]}"
 
       - name: "2. flake8"
-        run: flake8 src --extend-ignore=CCR001 2>&1 | tee report/2_flake8.txt
+        run: |
+          flake8 src --extend-ignore=CCR001 2>&1 | tee report/2_flake8.txt
+          exit "${PIPESTATUS[0]}"
 
       - name: "3. flake8-cognitive-complexity"
-        run: flake8 src --select=CCR001 --max-cognitive-complexity=7 2>&1 | tee report/3_cognitive_complexity.txt
+        run: |
+          flake8 src --select=CCR001 --max-cognitive-complexity=7 2>&1 | tee report/3_cognitive_complexity.txt
+          exit "${PIPESTATUS[0]}"
 
       - name: "4. pyrefly"
-        run: pyrefly check src 2>&1 | tee report/4_pyrefly.txt
+        run: |
+          pyrefly check src 2>&1 | tee report/4_pyrefly.txt
+          exit "${PIPESTATUS[0]}"
 
       - name: "5. vulture"
-        run: vulture src vulture_whitelist.py 2>&1 | tee report/5_vulture.txt
+        run: |
+          vulture src vulture_whitelist.py 2>&1 | tee report/5_vulture.txt
+          exit "${PIPESTATUS[0]}"
 
       - name: "6. bandit"
-        run: bandit -q -r src 2>&1 | tee report/6_bandit.txt
+        run: |
+          bandit -q -r src 2>&1 | tee report/6_bandit.txt
+          exit "${PIPESTATUS[0]}"
 
       - name: "7. pytest"
-        run: python -m pytest -q 2>&1 | tee report/7_pytest.txt
+        run: |
+          python -m pytest -q 2>&1 | tee report/7_pytest.txt
+          exit "${PIPESTATUS[0]}"
 
       - name: "Generate Markdown report"
         run: python scripts/build_report.py
