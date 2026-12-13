@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDEs / editors
+.idea/
+.vscode/
+*.iml
+
+# Build artifacts
+build/
+dist/
+
+# Local report output (regenerated on every CI run)
+report/
+
+# OS
+.DS_Store
