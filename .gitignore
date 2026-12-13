@@ -21,5 +21,15 @@ dist/
 # Local report output (regenerated on every CI run)
 report/
 
+# HSQLDB runtime data created by the Java server (accounts.*)
+server/*.script
+server/*.properties
+server/*.log
+server/*.data
+server/*.lobs
+server/*.backup
+server/*.lck
+server/*.tmp
+
 # OS
 .DS_Store
